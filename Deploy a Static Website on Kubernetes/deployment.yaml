@@ -1,0 +1,45 @@
+kind: Deployment
+apiVersion: apps/v1
+metadata: 
+  name: nginx
+spec:
+  replicas: 3
+  selector:
+    matchLabels: 
+      tier: static  website
+      version: apps
+      purpose: deployment
+  template:
+    metadata:
+     labels:
+      tier: static  website
+      version: apps
+      purpose: deployment
+    spec:
+     containers:
+       -name: nginx
+       image: bharathikamireddy/nginx:1.0.0
+       ports:
+        -containerPort: 80  
+
+---
+
+kind: Service
+apiVerson: v1
+metadata:
+ name: naginx-lb
+spec: 
+ type: LoadBalancer
+ selectors:
+  tier: static  website
+  version: apps
+  purpose: deployment 
+ ports:
+  -protocol: TCP
+  port: 80
+  targetPort:80
+
+
+
+
+
