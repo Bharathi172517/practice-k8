@@ -17,10 +17,10 @@ spec:
       purpose: deployment
     spec:
      containers:
-       -name: nginx
-       image: bharathikamireddy/nginx:1.0.0
-       ports:
-        -containerPort: 80  
+       - name: nginx
+         image: bharathikamireddy/nginx:1.0.0
+         ports:
+          - containerPort: 80  
 
 ---
 
@@ -35,9 +35,9 @@ spec:
   version: apps
   purpose: deployment 
  ports:
-  -protocol: TCP
-  port: 80
-  targetPort:80
+  - protocol: TCP
+    port: 80
+    targetPort:80
 
 
 
