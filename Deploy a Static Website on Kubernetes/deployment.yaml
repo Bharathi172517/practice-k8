@@ -6,13 +6,13 @@ spec:
   replicas: 3
   selector:
     matchLabels: 
-      tier: static  website
+      tier: static-website
       version: apps
       purpose: deployment
   template:
     metadata:
      labels:
-      tier: static  website
+      tier: static-website
       version: apps
       purpose: deployment
     spec:
@@ -25,19 +25,19 @@ spec:
 ---
 
 kind: Service
-apiVerson: v1
+apiVersion: v1
 metadata:
  name: naginx-lb
 spec: 
  type: LoadBalancer
- selectors:
-  tier: static  website
+ selector:
+  tier: static-website
   version: apps
   purpose: deployment 
  ports:
   - protocol: TCP
     port: 80
-    targetPort:80
+    targetPort: 80
 
 
 
