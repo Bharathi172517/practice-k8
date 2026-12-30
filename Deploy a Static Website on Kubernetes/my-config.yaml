@@ -2,7 +2,6 @@ kind: ConfigMap
 apiVersion: v1
 metadata: 
   name: myconfig
-spec:
- data:
+data:
   course: "k8"
   trainer: "erripappa"
