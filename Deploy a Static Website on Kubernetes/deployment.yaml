@@ -18,7 +18,22 @@ spec:
     spec:
      containers:
        - name: nginx
-         image: bharathikamireddy/nginx:1.0.0
+         image: nginx
+         resources:
+          requests: 
+           memory: "68Mi"
+           cpu: "100m"
+          limits:
+           memory: "200Mi"
+           cpu: "200m" 
+         env:
+          - name: kuber
+            value: erripappaa
+         envFrom:
+          - configMapRef:
+              name: myconfig
+          - secretRef:
+              name: mysecret    
          ports:
           - containerPort: 80  
 
